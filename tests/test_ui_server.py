@@ -86,8 +86,9 @@ def test_ui_server_stats_and_diagnostics(running_server):
     code2, data2, _ = _http_get(f"{running_server}/api/diagnostics")
     assert code2 == 200
     diag = json.loads(data2.decode("utf-8"))
-    assert "python_version" in diag
     assert "server_name" in diag
+    assert "python_version" not in diag
+    assert "cwd" not in diag
 
 
 def test_ui_server_generate_manifest_api(running_server):
